@@ -1,0 +1,61 @@
+import java.util.Scanner;
+
+public class LongestShortestWord {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Введіть рядок: ");
+        String s = sc.nextLine();
+
+        String[] words = s.split("\\s+");
+        String min = words[0];
+        String max = words[0];
+
+        for (String word : words) {
+            if (word.length() < min.length()) min = word;
+            if (word.length() > max.length()) max = word;
+        }
+
+        System.out.println("Найкоротше слово: " + min + " (" + min.length() + ")");
+        System.out.println("Найдовше слово: " + max + " (" + max.length() + ")");
+    }
+}
+
+
+import java.util.Scanner;
+
+public class CamelCaseConverter {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Введіть рядок: ");
+        String s = sc.nextLine();
+
+        String[] parts = s.split("[_-]");
+        StringBuilder camel = new StringBuilder(parts[0].toLowerCase());
+
+        for (int i = 1; i < parts.length; i++) {
+            camel.append(parts[i].substring(0, 1).toUpperCase())
+                    .append(parts[i].substring(1).toLowerCase());
+        }
+
+        System.out.println("camelCase: " + camel);
+    }
+}
+
+
+import java.util.Scanner;
+
+public class Censorship {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Введіть текст: ");
+        String text = sc.nextLine();
+
+        String[] banned = {"дурень", "погано"};
+
+        for (String word : banned) {
+            text = text.replaceAll("(?i)" + word, "***");
+        }
+
+        System.out.println("Результат: " + text);
+    }
+}
